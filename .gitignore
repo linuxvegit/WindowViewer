@@ -1,0 +1,28 @@
+# Build artifacts
+/target/
+/dist/
+**/*.rs.bk
+/src-tauri/target/
+/src-tauri/gen/
+
+# Node / Tauri
+/node_modules/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Brainstorming session artifacts (visual companion)
+/.superpowers/
+
+# Local config / scratch
+.env
+.env.local
+*.local
