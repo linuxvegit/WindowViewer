@@ -83,6 +83,7 @@ unsafe extern "system" fn monitor_enum_proc(
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
 
     #[test]
