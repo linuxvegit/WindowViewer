@@ -22,7 +22,11 @@ async function refresh({ resetOrder = false } = {}) {
   try {
     wins = await listWindows();
   } catch (e) {
-    statusEl.textContent = `Error: ${e}`;
+    const msg = `listWindows failed: ${String(e)}`;
+    statusEl.textContent = msg;
+    bannerEl.textContent = msg;
+    bannerEl.classList.add('visible');
+    console.error(msg, e);
     return;
   }
 
