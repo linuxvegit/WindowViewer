@@ -328,6 +328,13 @@ UWP: AppX manifest → PNG
 
 ### 6.2 交互
 
+**条目视觉状态**（覆盖前面 ASCII 注释未细化的部分）：
+- **Normal**：背景透明，标题白色（#e6e6e6）
+- **Hover**：背景 #2a2a32，右侧露出 _ ⛶ ✕ 快捷按钮
+- **Active（当前选中，键盘导航用）**：左侧 2px 亮色边条 + 背景 #2a2a32
+- **最小化**：opacity 0.55，标题后追加 `[min]` 标记（ASCII 图里写 `[最小化]` 只是示意）
+- **最大化**：标题后追加 `[max]` 标记
+
 | 操作 | 行为 |
 |------|------|
 | 左键单击条目 | 激活目标窗口（仅置顶，鼠标不动） |
@@ -340,7 +347,7 @@ UWP: AppX manifest → PNG
 | Ctrl+F | 聚焦搜索框 |
 | F5 | 强制刷新 |
 | 视图切换 [☰▦] | 切换列表/网格，记忆到配置 |
-| 显示器分组 | 多于 N 窗口且多显示器时启用 |
+| 显示器分组 | 多于 `group_threshold`（默认 10）个窗口且多显示器时启用 |
 
 ### 6.3 设置面板（独立 settings.html）
 
@@ -362,10 +369,10 @@ UWP: AppX manifest → PNG
 {
   "version": 1,
   "blacklist": {
-    "process_names": ["ApplicationFrameHost.exe", "TextInputHost.exe"],
-    "class_names": ["Progman", "WorkerW", "Shell_TrayWnd"]
+    "process_names": ["TextInputHost.exe"],
+    "class_names": ["Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd"]
   },
-  "panel_bounds": { "x": 2560, "y": 100, "width": 400, "height": 900 },
+  "panel_bounds": null,
   "view_mode": "list",
   "always_on_top": false,
   "auto_start": false,
@@ -377,6 +384,10 @@ UWP: AppX manifest → PNG
 ```
 
 **容错**：未知字段忽略；缺字段用默认值补齐；解析失败 → 备份原文件为 `.corrupt-<ts>` → 用默认值启动 → 托盘弹气泡通知。
+
+**首次启动默认值**：`panel_bounds = null` → 程序检测到 null 后取主显示器工作区右下角放置一个 400×900 面板，并在用户首次拖动 / 调整大小后持久化具体坐标。这样不会出现把面板默认放到不存在的显示器上的情况。
+
+**UWP 与 blacklist 关系（重要）**：默认 blacklist **不包含 `ApplicationFrameHost.exe`**——因为 `is_taskbar_window` 过滤之前会对 UWP 窗口先做"真实进程识别"（见 §5.2），把 `process_name` 替换成真正的 UWP 应用名（如 `Calculator.exe`）。如果把 host 加入 blacklist，会在替换后仍然以 host 名匹配，导致所有 UWP 应用被错杀。如果用户希望某类 UWP 应用不显示，应该在 blacklist 里写真实的 UWP 进程名。
 
 ---
 
