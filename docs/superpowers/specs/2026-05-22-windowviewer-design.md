@@ -435,7 +435,7 @@ UI 端维护稳定的位置列表 `displayed_hwnds: Vec<HWND>`，让用户的位
 **初始填充**：按 worker 返回的 `EnumWindows` 顺序（即 Z-order，最近用的在顶）。
 
 **收到 `windows-changed` 时做 diff**：
-- 新增 HWND → append 到列表末尾（不抢现有窗口的位置）
+- 新增 HWND → **prepend 到列表顶部**（最新的在最上,符合 MRU 直觉;EnumWindows 按 Z-order 返回,所以最顶的新窗口领先）
 - 消失 HWND → 从列表移除
 - 已有 HWND → **位置不变**
 

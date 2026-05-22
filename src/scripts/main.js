@@ -41,11 +41,12 @@ async function refresh({ resetOrder = false } = {}) {
     // Diff:
     //   - keep order of existing HWNDs still present
     //   - drop HWNDs no longer present
-    //   - append new HWNDs in their arrival order
+    //   - PREPEND new HWNDs to the top (most recent first; EnumWindows
+    //     returns them in Z-order, so the topmost new window leads)
     const kept = displayedHwnds.filter((h) => incomingSet.has(h));
     const existingSet = new Set(kept);
-    const appended = incomingHwnds.filter((h) => !existingSet.has(h));
-    displayedHwnds = [...kept, ...appended];
+    const prepended = incomingHwnds.filter((h) => !existingSet.has(h));
+    displayedHwnds = [...prepended, ...kept];
   }
 
   render();
