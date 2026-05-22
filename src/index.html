@@ -2,9 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>WindowViewer</title>
+    <link rel="stylesheet" href="styles/common.css" />
+    <link rel="stylesheet" href="styles/panel.css" />
   </head>
   <body>
-    <p>WindowViewer Phase 0 boot OK</p>
+    <header class="toolbar">
+      <input type="search" id="search" placeholder="Search windows…  (Ctrl+F)" />
+    </header>
+    <div id="banner" class="banner" aria-live="polite"></div>
+    <main>
+      <ul id="window-list" class="window-list"></ul>
+    </main>
+    <footer id="status" class="status">0 windows</footer>
+    <script type="module" src="scripts/main.js"></script>
   </body>
 </html>
