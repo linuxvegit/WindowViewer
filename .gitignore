@@ -1,28 +1,38 @@
-# Build artifacts
-/target/
-/dist/
+# Rust
+/target
+/src-tauri/target
 **/*.rs.bk
-/src-tauri/target/
-/src-tauri/gen/
+Cargo.lock.bak
 
-# Node / Tauri
-/node_modules/
+# Node
+/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# OS / IDE
-.DS_Store
+# Tauri / build artifacts
+/dist
+/src-tauri/gen
+/src-tauri/WixTools
+
+# OS
 Thumbs.db
+.DS_Store
+
+# IDE
 .vscode/
 .idea/
+*.iml
 *.user
 *.suo
 
-# Logs
+# Logs / runtime
 *.log
+logs/
 
-# Brainstorming session artifacts (visual companion)
-/.superpowers/
-
-# Local config / scratch
+# Local config
 .env
 .env.local
 *.local
+.claude/
+.superpowers/

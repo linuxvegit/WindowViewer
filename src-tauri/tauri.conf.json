@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "WindowViewer",
+  "version": "0.1.0",
+  "identifier": "com.windowviewer.app",
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "",
+    "frontendDist": "../src",
+    "devUrl": null
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "panel",
+        "title": "WindowViewer",
+        "url": "index.html",
+        "width": 400,
+        "height": 900,
+        "minWidth": 280,
+        "maxWidth": 720,
+        "minHeight": 200,
+        "resizable": true,
+        "decorations": true,
+        "skipTaskbar": false,
+        "alwaysOnTop": false,
+        "shadow": true,
+        "transparent": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}

@@ -1,0 +1,79 @@
+.toolbar {
+  background: #26262c;
+  padding: 8px 10px;
+  border-bottom: 1px solid #333;
+  flex-shrink: 0;
+}
+.toolbar input[type='search'] {
+  width: 100%;
+  background: #1a1a1f;
+  border: 1px solid #3a3a42;
+  color: #ddd;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.banner {
+  background: #2a2a32;
+  color: #cbb;
+  padding: 6px 12px;
+  font-size: 12px;
+  display: none;
+}
+.banner.visible { display: block; }
+
+main {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.window-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.window-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid #2a2a30;
+  cursor: pointer;
+  transition: background 0.08s ease;
+}
+.window-item:hover { background: #2a2a32; }
+.window-item.is-minimized { opacity: 0.55; }
+.window-item.is-maximized .title::after {
+  content: ' [max]';
+  color: #888;
+  font-size: 11px;
+}
+.window-item.is-minimized .title::after {
+  content: ' [min]';
+  color: #888;
+  font-size: 11px;
+}
+.window-item.pulse {
+  animation: pulse 0.5s ease;
+}
+@keyframes pulse {
+  0%, 100% { background: transparent; }
+  50% { background: #5c4e2a; }
+}
+.window-item .title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.window-item .sub {
+  color: #888;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.status {
+  background: #1a1a1f;
+  color: #888;
+  padding: 6px 12px;
+  font-size: 11px;
+  border-top: 1px solid #2a2a30;
+  flex-shrink: 0;
+}
